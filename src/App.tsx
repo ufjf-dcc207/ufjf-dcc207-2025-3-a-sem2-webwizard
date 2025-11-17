@@ -1,6 +1,7 @@
 import Header from './components/Header';
 import Banner from './components/Banner';
 import CardVaca from './components/CardVaca';
+import Footer from './components/Footer';
 import vacasData from './vacas.json';
 import './App.css';
 
@@ -26,7 +27,9 @@ function App() {
             />
           ))}
         </div>
+        <div style={{height: '60px'}}></div>
       </div>
+      <Footer />
     </div>
   );
 }
