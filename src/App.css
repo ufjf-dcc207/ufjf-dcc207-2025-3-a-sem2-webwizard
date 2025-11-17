@@ -18,3 +18,12 @@
   font-weight: bold;
   white-space: nowrap;
 }
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  max-width: 750px;
+  margin: 0 auto;
+}
