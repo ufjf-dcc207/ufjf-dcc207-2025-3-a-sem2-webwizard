@@ -7,6 +7,9 @@ function App() {
     <div className="App">
       <Header />
       <Banner />
+      <div className="titulo-secao">
+        <h2>🐂 Leilão do Gado 🐂</h2>
+      </div>
     </div>
   );
 }
