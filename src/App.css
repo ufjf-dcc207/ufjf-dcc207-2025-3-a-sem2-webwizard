@@ -6,7 +6,7 @@
 .titulo-secao {
   padding: 20px;
   text-align: center;
-  margin: 30px auto;
+  margin: 10px auto;
   width: fit-content;
 }
 
@@ -24,7 +24,7 @@
   align-items: center;
   gap: 30px;
   padding: 15px;
-  margin: 10px auto;
+  margin: -5px auto;
   max-width: 600px;
 }
 
@@ -33,6 +33,20 @@
   font-weight: bold;
   color: #333;
   font-size: 18px;
+}
+
+.controles button {
+  background-color: #2d5016;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.controles button:hover {
+  background-color: #407021;
 }
 
 .cards-container {

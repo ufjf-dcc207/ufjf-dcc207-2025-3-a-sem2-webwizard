@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Banner from './components/Banner';
 import CardVaca from './components/CardVaca';
@@ -9,6 +9,14 @@ import './App.css';
 function App() {
 
   const [favoritos, setFavoritos] = useState<number[]>([]);
+  const [pausado, setPausado] = useState(false);
+  const [tempo, setTempo] = useState(900);
+
+  useEffect(() => {
+    if (pausado || tempo <= 0) return;
+    const timer = setTimeout(() => setTempo(tempo - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [tempo, pausado]);
 
   function toggleFavorito(id: number) {
     if (favoritos.includes(id)) {
@@ -17,6 +25,10 @@ function App() {
       setFavoritos(favoritos.concat(id));
     }
   }
+
+  const minutos = Math.floor(tempo / 60);
+  const segundos = tempo % 60;
+  const tempoFormatado = minutos + ':' + (segundos < 10 ? '0' + segundos : segundos);
 
   return (
     <div className="App">
@@ -28,6 +40,10 @@ function App() {
 
       <div className="controles">
         <p>❤️ Favoritos: {favoritos.length}</p>
+        <button onClick={() => setPausado(!pausado)}>
+          {pausado ? '▶️ Retomar' : '⏸️ Pausar'}
+        </button>
+        <p>⏳ Tempo: {tempoFormatado}</p>
       </div>
 
       <div className="conteudo-fundo">
