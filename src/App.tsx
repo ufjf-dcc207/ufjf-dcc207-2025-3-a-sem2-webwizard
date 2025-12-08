@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Header from './components/Header';
 import Banner from './components/Banner';
 import CardVaca from './components/CardVaca';
@@ -6,6 +7,17 @@ import vacasData from './vacas.json';
 import './App.css';
 
 function App() {
+
+  const [favoritos, setFavoritos] = useState<number[]>([]);
+
+  function toggleFavorito(id: number) {
+    if (favoritos.includes(id)) {
+      setFavoritos(favoritos.filter(f => f !== id));
+    } else {
+      setFavoritos(favoritos.concat(id));
+    }
+  }
+
   return (
     <div className="App">
       <Header />
@@ -13,17 +25,25 @@ function App() {
       <div className="titulo-secao">
         <h2>🐂 Leilão do Gado 🐂</h2>
       </div>
+
+      <div className="controles">
+        <p>❤️ Favoritos: {favoritos.length}</p>
+      </div>
+
       <div className="conteudo-fundo">
         <div className="cards-container">
           {vacasData.map((vaca: any) => (
             <CardVaca
               key={vaca.id}
+              id={vaca.id}
               nome={vaca.nome}
               raca={vaca.raca}
               peso={vaca.peso}
               idade={vaca.idade}
               preco={vaca.preco}
               imagem={vaca.imagem}
+              isFavorito={favoritos.includes(vaca.id)}
+              onToggleFavorito={toggleFavorito}
             />
           ))}
         </div>

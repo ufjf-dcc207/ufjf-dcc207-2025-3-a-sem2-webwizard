@@ -1,15 +1,18 @@
 import './CardVaca.css';
 
-interface CardVacaProps {
+type CardVacaProps = {
+  id: number;
   nome: string;
   raca: string;
   peso: string;
   idade: number;
   preco: string;
   imagem: string;
+  isFavorito: boolean;
+  onToggleFavorito: (id: number) => void;
 }
 
-function CardVaca({ nome, raca, peso, idade, preco, imagem }: CardVacaProps) {
+function CardVaca({ id, nome, raca, peso, idade, preco, imagem, isFavorito, onToggleFavorito}: CardVacaProps) {
   return (
     <div className="card-vaca">
       <div className="card-imagem">
@@ -22,6 +25,11 @@ function CardVaca({ nome, raca, peso, idade, preco, imagem }: CardVacaProps) {
         <p><strong>Idade:</strong> {idade}</p>
         <p><strong>Preço:</strong> {preco}</p>
       </div>
+
+      <button className="btn-favorito" onClick={() => onToggleFavorito(id)}>
+        {isFavorito ? '❤️ Favorito' : '🤍 Favoritar'}
+      </button>
+
       <button className="btn-comprar">Comprar</button>
     </div>
   );
