@@ -59,6 +59,7 @@ function App() {
               preco={vaca.preco}
               imagem={vaca.imagem}
               isFavorito={favoritos.includes(vaca.id)}
+              pausado={pausado}
               onToggleFavorito={toggleFavorito}
             />
           ))}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './CardVaca.css';
 
 type CardVacaProps = {
@@ -6,13 +7,20 @@ type CardVacaProps = {
   raca: string;
   peso: string;
   idade: number;
-  preco: string;
+  preco: number;
   imagem: string;
+  pausado: boolean;
   isFavorito: boolean;
   onToggleFavorito: (id: number) => void;
 }
 
-function CardVaca({ id, nome, raca, peso, idade, preco, imagem, isFavorito, onToggleFavorito}: CardVacaProps) {
+function CardVaca({ id, nome, raca, peso, idade, preco, imagem, isFavorito, pausado, onToggleFavorito}: CardVacaProps) {
+  const [lance, setLance] = useState(preco);
+
+  function darLance() {
+    setLance(lance + 500);
+  }
+
   return (
     <div className="card-vaca">
       <div className="card-imagem">
@@ -23,14 +31,19 @@ function CardVaca({ id, nome, raca, peso, idade, preco, imagem, isFavorito, onTo
         <p><strong>Raça:</strong> {raca}</p>
         <p><strong>Peso:</strong> {peso}</p>
         <p><strong>Idade:</strong> {idade}</p>
-        <p><strong>Preço:</strong> {preco}</p>
-      </div>
+
+        <p className="lance-valor">Lance: R$ {lance}</p>
+      
 
       <button className="btn-favorito" onClick={() => onToggleFavorito(id)}>
         {isFavorito ? '❤️ Favorito' : '🤍 Favoritar'}
       </button>
 
-      <button className="btn-comprar">Comprar</button>
+      <button onClick={darLance} disabled={pausado}>
+        Dar Lance +500
+      </button>
+
+      </div>
     </div>
   );
 }
